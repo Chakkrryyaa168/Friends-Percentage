@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Friendship Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: playful display + clean body -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Floating hearts background layer -->
+  <div class="hearts-bg" aria-hidden="true" id="heartsBg"></div>
+
+  <!-- Main card -->
+  <main class="card" role="main">
+    <div class="card-inner">
+
+      <!-- Header -->
+      <header class="card-header">
+        <span class="header-emoji">💘</span>
+        <h1 class="title">Friendship Calculator</h1>
+        <p class="subtitle">Discover your friendship bond!</p>
+      </header>
+
+      <!-- Input form -->
+      <section class="form-section" aria-label="Name inputs">
+        <div class="input-group">
+          <label for="name1">Your Name</label>
+          <div class="input-wrap">
+            <span class="input-icon">🫂</span>
+            <input
+              type="text"
+              id="name1"
+              placeholder="Enter your name…"
+              autocomplete="off"
+              maxlength="40"
+            />
+          </div>
+          <span class="error-msg" id="err1" role="alert"></span>
+        </div>
+
+        <div class="connector" aria-hidden="true">
+          <div class="connector-line"></div>
+          <span class="connector-heart">♥</span>
+          <div class="connector-line"></div>
+        </div>
+
+        <div class="input-group">
+          <label for="name2">Friend's Name</label>
+          <div class="input-wrap">
+            <span class="input-icon">🫂</span>
+            <input
+              type="text"
+              id="name2"
+              placeholder="Enter friend's name…"
+              autocomplete="off"
+              maxlength="40"
+            />
+          </div>
+          <span class="error-msg" id="err2" role="alert"></span>
+        </div>
+      </section>
+
+      <!-- Buttons -->
+      <div class="btn-row">
+        <button class="btn btn-calculate" id="calculateBtn" aria-label="Calculate friendship percentage">
+          <span class="btn-text">Calculate 💫</span>
+        </button>
+        <button class="btn btn-reset" id="resetBtn" aria-label="Reset form">
+          <span class="btn-text">Reset 🔄</span>
+        </button>
+      </div>
+
+      <!-- Result panel (hidden until calculated) -->
+      <section class="result-panel" id="resultPanel" aria-live="polite" aria-label="Friendship result">
+        <div class="result-emoji" id="resultEmoji"></div>
+
+        <div class="percentage-display">
+          <span class="percentage-num" id="percentageNum">0</span>
+          <span class="percentage-sign">%</span>
+        </div>
+
+        <!-- Animated progress bar -->
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <div class="progress-fill" id="progressFill"></div>
+          <div class="progress-glow" id="progressGlow"></div>
+        </div>
+
+        <p class="result-message" id="resultMessage"></p>
+        <p class="result-names" id="resultNames"></p>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
